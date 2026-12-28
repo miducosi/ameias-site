@@ -47,3 +47,7 @@ footer { margin-top: 72px; border-top: 1px solid var(--line); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 24px 40px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text2); }
 footer a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
+
+button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.invite-top { margin: 48px 0 0; }
+.invite-name { margin-top: 4px; overflow-wrap: anywhere; }

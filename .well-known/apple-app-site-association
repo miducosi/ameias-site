@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["99X28TN39H.pt.migtech.ameias"],
+        "components": [
+          { "/": "/convite/", "#": "?*" },
+          { "/": "/convite", "#": "?*" }
+        ]
+      }
+    ]
+  }
+}

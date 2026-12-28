@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Convite | Ameias</title>
+    <meta name="description" content="Alguém quer dividir contas contigo na Ameias.">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://dmrevnnpuwncishovauu.supabase.co">
+    <meta property="og:title" content="Convite para a Ameias">
+    <meta property="og:description" content="Alguém quer dividir contas contigo.">
+    <link rel="icon" href="/assets/icon.png">
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/invite.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 100 80" aria-hidden="true"><path fill="#3b82f6" d="M7 0h13a7 7 0 0 1 7 7v27h13a7 7 0 0 1 7 7v32a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z"/><path fill="var(--mark)" d="M93 0H80a7 7 0 0 0-7 7v27H60a7 7 0 0 0-7 7v32a7 7 0 0 0 7 7h33a7 7 0 0 0 7-7V7a7 7 0 0 0-7-7z"/></svg>Ameias</a></div>
+    </header>
+    <main class="wrap" id="invite" aria-live="polite">
+      <noscript><p class="lead">Para veres o convite aqui, ativa o JavaScript. Com a app instalada, o link abre-a diretamente.</p></noscript>
+    </main>
+
+    <template id="loading">
+      <p class="lead invite-top">A abrir o convite…</p>
+    </template>
+
+    <template id="valid">
+      <p class="lead invite-top"><span data-by></span> convidou-te para</p>
+      <h1 class="invite-name" data-name></h1>
+      <p class="date" data-people></p>
+      <p><a class="button" data-open>Abrir na app</a></p>
+      <div class="card">
+        <h2>Ainda não tens a Ameias?</h2>
+        <p>A app chega em breve ao iPhone e ao Android. Guarda este link: cada convite dura até 30 dias.</p>
+      </div>
+    </template>
+
+    <template id="invalid">
+      <h1>Este convite já não funciona</h1>
+      <p class="lead">Pode ter sido cancelado ou ter passado do prazo. Pede um link novo a quem te convidou.</p>
+    </template>
+
+    <template id="failed">
+      <h1>Não conseguimos abrir o convite</h1>
+      <p class="lead">Vê se tens ligação à internet e tenta outra vez.</p>
+      <p><button class="button" type="button" data-retry>Tentar outra vez</button></p>
+    </template>
+    <footer>
+      <nav class="wrap" aria-label="Páginas">
+        <a href="/privacidade/">Privacidade</a>
+        <a href="/termos/">Termos</a>
+        <a href="/apagar-conta/">Apagar conta</a>
+        <a href="/apoio/">Apoio</a>
+      </nav>
+    </footer>
+  </body>
+</html>

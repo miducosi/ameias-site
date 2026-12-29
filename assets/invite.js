@@ -3,23 +3,33 @@ const API = 'https://dmrevnnpuwncishovauu.supabase.co/rest/v1/rpc/preview_invita
 // Made to be public: signed out, it can only read this summary.
 const KEY = 'sb_publishable_RBJ7CcG2GFn1HTv1Omf7HA_1jPrRw9P';
 
+// What the script itself writes. Portuguese is what the page already says.
+const TEXTS = {
+  pt: { house: 'Casa', people: ['pessoa', 'pessoas'] },
+  en: { title: 'Invitation', footer: ['Privacy', 'Terms', 'Delete account', 'Support'], house: 'House', people: ['person', 'people'] },
+  es: { title: 'Invitación', footer: ['Privacidad', 'Términos', 'Eliminar cuenta', 'Ayuda'], house: 'Casa', people: ['persona', 'personas'] },
+  fr: { title: 'Invitation', footer: ['Confidentialité', 'Conditions', 'Supprimer le compte', 'Aide'], house: 'Maison', people: ['personne', 'personnes'] },
+  it: { title: 'Invito', footer: ['Privacy', 'Termini', 'Elimina account', 'Assistenza'], house: 'Casa', people: ['persona', 'persone'] },
+  de: { title: 'Einladung', footer: ['Datenschutz', 'Bedingungen', 'Konto löschen', 'Hilfe'], house: 'Haushalt', people: ['Person', 'Personen'] },
+};
+// In the order of the footer.
+const PAGES = ['privacy', 'terms', 'delete-account', 'support'];
+
 // The same rule as the app: the first language we know, or English.
-const known = navigator.languages.map((tag) => tag.slice(0, 2)).find((l) => l === 'pt' || l === 'en');
-const english = known !== 'pt';
-if (english) {
-  document.documentElement.lang = 'en';
-  document.title = 'Invitation | Ameias';
-  const names = { privacidade: ['privacy', 'Privacy'], termos: ['terms', 'Terms'], 'apagar-conta': ['delete-account', 'Delete account'], apoio: ['support', 'Support'] };
-  document.querySelector('.brand').href = '/en/';
-  for (const link of document.querySelectorAll('footer a')) {
-    const [path, text] = names[link.pathname.replaceAll('/', '')];
-    link.href = `/en/${path}/`;
-    link.textContent = text;
-  }
+const language = navigator.languages.map((tag) => tag.slice(0, 2)).find((l) => Object.hasOwn(TEXTS, l)) ?? 'en';
+const texts = TEXTS[language];
+if (language !== 'pt') {
+  document.documentElement.lang = language;
+  document.title = `${texts.title} | Ameias`;
+  document.querySelector('.brand').href = `/${language}/`;
+  document.querySelectorAll('footer a').forEach((link, i) => {
+    link.href = `/${language}/${PAGES[i]}/`;
+    link.textContent = texts.footer[i];
+  });
 }
 
 const main = document.getElementById('invite');
-const show = (id) => main.replaceChildren(document.getElementById(english ? `${id}-en` : id).content.cloneNode(true));
+const show = (id) => main.replaceChildren(document.getElementById(language === 'pt' ? id : `${id}-${language}`).content.cloneNode(true));
 
 async function load() {
   const code = location.hash.slice(1);
@@ -40,11 +50,9 @@ async function load() {
     show('valid');
     main.querySelector('[data-by]').textContent = invitation.invitedBy;
     main.querySelector('[data-name]').textContent =
-      invitation.kind === 'house' && english ? 'House' : invitation.name;
+      invitation.kind === 'house' ? texts.house : invitation.name;
     main.querySelector('[data-people]').textContent =
-      english
-        ? `${invitation.peopleCount} ${invitation.peopleCount === 1 ? 'person' : 'people'}`
-        : `${invitation.peopleCount} ${invitation.peopleCount === 1 ? 'pessoa' : 'pessoas'}`;
+      `${invitation.peopleCount} ${texts.people[invitation.peopleCount === 1 ? 0 : 1]}`;
     main.querySelector('[data-open]').href = `ameias://join/${code}`;
   } catch {
     show('failed');

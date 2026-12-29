@@ -6,7 +6,8 @@ Ver no computador: `python3 -m http.server 8090` nesta pasta.
 
 ## Ao mudar
 
-- Cada página existe em português e em inglês (`/en/`). Muda sempre as duas, com a mesma data. A do convite é uma só e segue a língua do telemóvel.
+- Cada página existe em português e em inglês, espanhol, francês, italiano e alemão (`/en/`, `/es/`, `/fr/`, `/it/`, `/de/`, com os mesmos nomes de pastas). Muda sempre todas, com a mesma data. A do convite é uma só e segue a língua do telemóvel.
+- Nos termos, a versão portuguesa é a que vale.
 - Se mudar o que a app guarda ou apaga, muda também `privacidade` e `apagar-conta`, com a nova data.
 - Quando a app tiver notificações ou análise de utilização, a política tem de o dizer antes.
 

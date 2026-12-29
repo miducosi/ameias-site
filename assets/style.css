@@ -45,6 +45,8 @@ dd:last-child { margin-bottom: 0; }
 
 footer { margin-top: 72px; border-top: 1px solid var(--line); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 24px 40px; }
+footer .languages { padding-block: 0 40px; }
+footer .wrap:has(+ .languages) { padding-bottom: 4px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text2); }
 footer a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
 
